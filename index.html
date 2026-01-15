@@ -6,22 +6,23 @@
     <title>1konix Portfolio</title>
     <meta
       name="description"
-      content="1konixのポートフォリオ。デザインとフロントエンドの実績を紹介します。"
+      content="1konixのポートフォリオ。制作実績、スキル、プロフィールを掲載。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Capriola&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --ink: #121117;
-        --paper: #f7f2ea;
-        --accent: #ff6a3d;
-        --accent-2: #2c6bed;
-        --glass: rgba(255, 255, 255, 0.65);
-        --shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        --ink: #3f3f46;
+        --ink-strong: #202124;
+        --accent: #5bb7a8;
+        --accent-2: #f7a541;
+        --accent-3: #5b8cf4;
+        --card: rgba(255, 255, 255, 0.9);
+        --line: rgba(63, 63, 70, 0.15);
       }
 
       * {
@@ -31,11 +32,12 @@
       }
 
       body {
-        font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN",
+          "Meiryo", sans-serif;
         color: var(--ink);
-        background: radial-gradient(circle at 20% 20%, #f8d7c8 0, transparent 45%),
-          radial-gradient(circle at 80% 10%, #d3e8ff 0, transparent 40%),
-          linear-gradient(180deg, #fcf8f2 0%, #efe7dc 45%, #e7dbc8 100%);
+        background-color: #f5f4ef;
+        background-image: radial-gradient(#e6e3da 1px, transparent 1px);
+        background-size: 26px 26px;
         min-height: 100vh;
       }
 
@@ -44,385 +46,575 @@
         text-decoration: none;
       }
 
-      .page {
-        display: flex;
-        flex-direction: column;
-        gap: 96px;
-        padding: 32px 24px 96px;
-        max-width: 1120px;
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(1120px, 92vw);
         margin: 0 auto;
       }
 
-      header {
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.7);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
         display: flex;
         align-items: center;
         justify-content: space-between;
+        padding: 16px 0;
       }
 
       .logo {
-        font-family: "Fraunces", serif;
-        font-size: 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Capriola", sans-serif;
+        font-size: 20px;
+        color: var(--ink-strong);
+      }
+
+      .logo-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #f6c05c, #5bb7a8);
+        display: grid;
+        place-items: center;
+        color: #fff;
         font-weight: 700;
-        letter-spacing: 0.5px;
       }
 
       nav {
         display: flex;
         gap: 20px;
         font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 2px;
       }
 
       nav a {
-        padding-bottom: 4px;
-        border-bottom: 2px solid transparent;
-        transition: border-color 0.3s ease;
+        padding: 6px 12px;
+        border-radius: 999px;
+        transition: background 0.2s ease;
       }
 
       nav a:hover {
-        border-color: var(--accent);
+        background: rgba(91, 183, 168, 0.2);
       }
 
       .hero {
+        padding: 64px 0 32px;
+      }
+
+      .hero-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 36px;
+        gap: 32px;
         align-items: center;
       }
 
       .hero h1 {
-        font-family: "Fraunces", serif;
-        font-size: clamp(36px, 6vw, 68px);
-        line-height: 1.05;
-        margin-bottom: 24px;
+        font-family: "Capriola", sans-serif;
+        font-size: clamp(32px, 6vw, 56px);
+        color: var(--ink-strong);
+        line-height: 1.1;
+        margin-bottom: 16px;
       }
 
       .hero p {
-        font-size: 18px;
-        line-height: 1.6;
-        max-width: 520px;
+        line-height: 1.9;
+        font-size: 16px;
       }
 
       .hero-actions {
-        margin-top: 28px;
         display: flex;
         flex-wrap: wrap;
-        gap: 16px;
+        gap: 12px;
+        margin-top: 20px;
       }
 
       .btn {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding: 12px 20px;
-        border-radius: 999px;
-        border: 1px solid var(--ink);
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        border: 1px solid var(--ink-strong);
+        background: #fff;
         font-weight: 600;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
       .btn.primary {
-        background: var(--ink);
+        background: var(--accent);
         color: #fff;
-        border: none;
+        border-color: transparent;
       }
 
       .btn:hover {
         transform: translateY(-2px);
-        box-shadow: var(--shadow);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
       }
 
-      .hero-card {
-        background: var(--glass);
-        backdrop-filter: blur(10px);
-        border-radius: 28px;
-        padding: 28px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        box-shadow: var(--shadow);
+      .console {
+        background: #faf9f6;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        padding: 20px;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.08);
+      }
+
+      .led-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .led {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #ddd;
+        box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .led.red {
+        background: radial-gradient(circle at 30% 30%, #ffd2d2, #f25757);
+      }
+
+      .led.green {
+        background: radial-gradient(circle at 30% 30%, #d3f7e1, #56bf88);
+      }
+
+      .led.blue {
+        background: radial-gradient(circle at 30% 30%, #d0e2ff, #5b8cf4);
+      }
+
+      .console-panel {
         display: grid;
-        gap: 18px;
-        animation: floatIn 0.9s ease forwards;
+        gap: 12px;
+        font-size: 14px;
       }
 
-      .stat {
+      .console-panel div {
         display: flex;
         justify-content: space-between;
-        font-size: 15px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px dashed var(--line);
       }
 
-      .stat strong {
-        font-size: 20px;
+      .section {
+        padding: 64px 0;
       }
 
       .section-title {
-        font-family: "Fraunces", serif;
+        font-family: "Capriola", sans-serif;
         font-size: 32px;
-        margin-bottom: 20px;
+        color: var(--ink-strong);
+        margin-bottom: 16px;
+      }
+
+      .section-sub {
+        margin-bottom: 28px;
+        max-width: 640px;
+        line-height: 1.9;
       }
 
       .grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 24px;
-      }
-
-      .card {
-        background: #fff;
-        border-radius: 24px;
-        padding: 24px;
-        border: 1px solid rgba(0, 0, 0, 0.06);
-        transition: transform 0.3s ease;
-      }
-
-      .card:hover {
-        transform: translateY(-6px);
-      }
-
-      .card h3 {
-        margin-bottom: 10px;
-      }
-
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 12px;
-        border-radius: 999px;
-        background: rgba(44, 107, 237, 0.1);
-        color: var(--accent-2);
-        font-size: 13px;
-        font-weight: 600;
-        margin-bottom: 12px;
-      }
-
-      .highlight {
-        background: linear-gradient(120deg, #ffe5d6 0%, #fff4da 100%);
-        border-radius: 24px;
-        padding: 24px;
-        display: grid;
         gap: 20px;
       }
 
-      .contact {
+      .card {
+        background: var(--card);
+        border-radius: 20px;
+        border: 1px solid var(--line);
+        padding: 20px;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+      }
+
+      .card h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: var(--ink-strong);
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(91, 183, 168, 0.2);
+        color: #2f7d70;
+        margin-bottom: 10px;
+      }
+
+      .profile-card {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 24px;
+        grid-template-columns: 120px 1fr;
+        gap: 20px;
         align-items: center;
       }
 
-      footer {
-        font-size: 14px;
-        letter-spacing: 1px;
-        text-transform: uppercase;
+      .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 40px;
+        background: linear-gradient(135deg, #f7a541, #5b8cf4);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-family: "Capriola", sans-serif;
+        font-size: 36px;
+      }
+
+      .project-image {
+        height: 140px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+        background: linear-gradient(130deg, #f7d2a1, #a6d4e6);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-image::after {
+        content: "Preview";
+        position: absolute;
+        right: 12px;
+        bottom: 10px;
+        font-size: 12px;
+        color: rgba(0, 0, 0, 0.5);
+      }
+
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .skill-ring {
+        display: grid;
+        place-items: center;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--accent) 0 var(--value),
+          #e7e3dc var(--value) 100%
+        );
+        margin: 0 auto 16px;
+      }
+
+      .skill-ring span {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        font-family: "Capriola", sans-serif;
+        font-size: 28px;
+        color: var(--ink-strong);
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+
+      .timeline-item {
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid var(--line);
         display: flex;
         justify-content: space-between;
-        flex-wrap: wrap;
         gap: 12px;
       }
 
-      @keyframes floatIn {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .timeline-item span {
+        font-weight: 600;
       }
 
-      .stagger > * {
-        animation: rise 0.8s ease forwards;
-        opacity: 0;
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        align-items: start;
       }
 
-      .stagger > *:nth-child(1) {
-        animation-delay: 0.1s;
-      }
-      .stagger > *:nth-child(2) {
-        animation-delay: 0.2s;
-      }
-      .stagger > *:nth-child(3) {
-        animation-delay: 0.3s;
-      }
-      .stagger > *:nth-child(4) {
-        animation-delay: 0.4s;
+      form {
+        display: grid;
+        gap: 12px;
       }
 
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(16px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      input,
+      textarea {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        font-family: inherit;
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      footer {
+        padding: 32px 0 48px;
+        font-size: 14px;
+        color: rgba(63, 63, 70, 0.7);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
       }
 
       @media (max-width: 720px) {
         nav {
           display: none;
         }
-        .hero-actions {
-          flex-direction: column;
-          align-items: flex-start;
+        .profile-card {
+          grid-template-columns: 1fr;
+          text-align: center;
         }
-        footer {
+        .avatar {
+          margin: 0 auto;
+        }
+        .timeline-item {
           flex-direction: column;
         }
       }
     </style>
   </head>
   <body>
-    <div class="page">
-      <header>
-        <div class="logo">1konix</div>
+    <header class="site-header">
+      <div class="container nav">
+        <div class="logo">
+          <span class="logo-mark">K</span>
+          1konix Lab
+        </div>
         <nav>
-          <a href="#about">概要</a>
+          <a href="#about">サイト概要</a>
+          <a href="#about-me">私について</a>
           <a href="#projects">制作実績</a>
-          <a href="#services">提供内容</a>
+          <a href="#skills">スキル</a>
           <a href="#contact">お問い合わせ</a>
         </nav>
-      </header>
+      </div>
+    </header>
 
-      <section class="hero">
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <div class="pill">デジタルクラフト + ビジュアル設計</div>
-          <h1>
-            現代のブランドに向けた、感性と機能が両立する体験を設計します。
-          </h1>
+          <h1>つくる、伝える、育てる。</h1>
           <p>
-            デザイナー兼フロントエンドとして、表情のあるUI、気持ちよい動き、
-            触れたくなるストーリー設計にこだわります。東京を拠点に、国内外へ対応。
+            Webエンジニア/デザイナーとして、プロダクトの価値が届く体験を設計します。
+            情報設計から実装まで、スピーディに一貫対応。
           </p>
           <div class="hero-actions">
             <a class="btn primary" href="#projects">実績を見る</a>
             <a class="btn" href="#contact">相談する</a>
           </div>
         </div>
-        <div class="hero-card">
-          <div class="stat">
-            <span>主な取引先</span>
-            <strong>18社以上</strong>
+        <div class="console">
+          <div class="led-row">
+            <div class="led red"></div>
+            <div class="led green"></div>
+            <div class="led blue"></div>
           </div>
-          <div class="stat">
-            <span>公開リリース</span>
-            <strong>42件</strong>
-          </div>
-          <div class="stat">
-            <span>対応領域</span>
-            <strong>ブランド / UI / Web</strong>
-          </div>
-          <div class="stat">
-            <span>空き状況</span>
-            <strong>Q4受付中</strong>
+          <div class="console-panel">
+            <div><span>制作領域</span><strong>UI / Frontend</strong></div>
+            <div><span>対応速度</span><strong>2〜6週</strong></div>
+            <div><span>拠点</span><strong>Tokyo</strong></div>
+            <div><span>受付</span><strong>新規相談OK</strong></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="about">
-        <h2 class="section-title">概要</h2>
-        <div class="highlight">
-          <p>
-            起業家やプロダクトチームと協働し、成果につながるストーリー設計を行います。
-            アイデンティティ、コーポレートサイト、プロダクトUIまで一貫して担当。
-          </p>
-          <p>
-            デザイン以外では最新フロントエンドの検証や、手触りのあるWeb体験を紹介する
-            ビジュアルジャーナルを週次で発信しています。
-          </p>
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">サイト概要</h2>
+        <p class="section-sub">
+          1konixの制作ポートフォリオです。ブランド立ち上げ、サービスサイト、
+          プロダクトUIまで、企画から実装までの流れをまとめています。
+        </p>
+        <div class="grid">
+          <div class="card">
+            <div class="tag">フォーカス</div>
+            <h3>ストーリー設計</h3>
+            <p>
+              誰に、何を、どう伝えるかを言語化し、構造からデザインします。
+            </p>
+          </div>
+          <div class="card">
+            <div class="tag">体験品質</div>
+            <h3>高速表示と心地よさ</h3>
+            <p>
+              表示速度、動線、アニメーションまで細部を整えます。
+            </p>
+          </div>
+          <div class="card">
+            <div class="tag">伴走</div>
+            <h3>公開後の運用</h3>
+            <p>
+              更新しやすい設計と、成果を伸ばす改善提案を行います。
+            </p>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="projects">
+    <section id="about-me" class="section">
+      <div class="container">
+        <h2 class="section-title">私について</h2>
+        <div class="card profile-card">
+          <div class="avatar">IK</div>
+          <div>
+            <h3>1konix / Web Engineer</h3>
+            <p>
+              Web制作の企画・デザイン・実装を担当。プロダクト初期の立ち上げや、
+              既存サイトの改善に強みがあります。技術とデザインの橋渡しを得意とします。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
         <h2 class="section-title">制作実績</h2>
-        <div class="grid stagger">
-          <article class="card">
-            <div class="pill">ブランド + Web</div>
-            <h3>Harborline Atelier</h3>
-            <p>
-              アジア展開を控えたブティックホテルのために、情緒的なブランド設計と
-              没入感のあるサイトを構築。
-            </p>
-          </article>
-          <article class="card">
-            <div class="pill">プロダクトUI</div>
-            <h3>Signal Studio</h3>
-            <p>
-              分析ストーリーを伝えるモジュール型ダッシュボードと、
-              迅速なオンボーディング導線を設計。
-            </p>
-          </article>
-          <article class="card">
-            <div class="pill">ローンチ支援</div>
-            <h3>Nova Capital</h3>
-            <p>
-              新規ファンド立ち上げに合わせ、ストーリー型LPを設計。
-              資金調達とパートナー獲得に貢献。
-            </p>
-          </article>
-          <article class="card">
-            <div class="pill">アートディレクション</div>
-            <h3>Drift Magazine</h3>
-            <p>
-              印刷物を主軸にするメディアのオンライン展開に合わせ、
-              デジタルアートディレクションを担当。
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="services">
-        <h2 class="section-title">提供内容</h2>
+        <p class="section-sub">
+          目的や課題に合わせて、構成から実装まで一貫して担当したプロジェクトです。
+        </p>
         <div class="grid">
           <article class="card">
-            <h3>ブランド設計</h3>
-            <p>
-              ビジュアルアイデンティティ、タイポグラフィ、ガイドラインを整備し、
-              一貫したブランド成長を支えます。
-            </p>
+            <div class="project-image"></div>
+            <div class="tag">コーポレート</div>
+            <h3>Studio Harbor</h3>
+            <p>新規事業の立ち上げに合わせたブランドサイトを構築。</p>
           </article>
           <article class="card">
-            <h3>Web体験設計</h3>
-            <p>
-              ストーリー重視のWeb体験を、動き・アクセシビリティ・速度の
-              バランスを取りながら設計します。
-            </p>
+            <div class="project-image"></div>
+            <div class="tag">SaaS</div>
+            <h3>Insight Board</h3>
+            <p>分析ダッシュボードのUI/UX設計とフロント実装。</p>
           </article>
           <article class="card">
-            <h3>プロダクトデザイン</h3>
-            <p>
-              SaaS、モバイル、社内ツール向けにUX戦略とUI設計を提供します。
-            </p>
+            <div class="project-image"></div>
+            <div class="tag">採用</div>
+            <h3>Northwave Recruit</h3>
+            <p>採用ストーリーを伝える長尺LPを制作。</p>
+          </article>
+          <article class="card">
+            <div class="project-image"></div>
+            <div class="tag">コミュニティ</div>
+            <h3>City Makers</h3>
+            <p>イベント情報の整理と参加導線の最適化を実施。</p>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="contact" class="contact">
-        <div>
-          <h2 class="section-title">次の章を一緒に形にしましょう。</h2>
-          <p>
-            コラボレーション、登壇、プロダクト初期フェーズの相談まで幅広く対応します。
-          </p>
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">スキルセット</h2>
+        <div class="skills">
+          <div class="card" style="--value: 78%">
+            <div class="skill-ring" style="--value: 78%">
+              <span>78%</span>
+            </div>
+            <h3>フロントエンド</h3>
+            <p>React / Next.js / CSS設計 / アニメーション</p>
+          </div>
+          <div class="card" style="--value: 68%">
+            <div class="skill-ring" style="--value: 68%">
+              <span>68%</span>
+            </div>
+            <h3>デザイン</h3>
+            <p>情報設計 / UI設計 / プロトタイピング</p>
+          </div>
+          <div class="card" style="--value: 55%">
+            <div class="skill-ring" style="--value: 55%">
+              <span>55%</span>
+            </div>
+            <h3>インフラ</h3>
+            <p>Vercel / Firebase / GitHub Actions</p>
+          </div>
         </div>
-        <div class="highlight">
-          <p>
-            Email: hello@1konix.studio<br />
-            Schedule: calendly.com/1konix<br />
-            Location: 東京
-          </p>
-          <a class="btn primary" href="mailto:hello@1konix.studio"
-            >プロジェクトを相談する</a
-          >
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <footer>
-        <span>1konix portfolio</span>
-        <span>2024</span>
-      </footer>
-    </div>
+    <section class="section" id="profile">
+      <div class="container">
+        <h2 class="section-title">プロフィール</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span>2021 - 2022</span>
+            <p>スタートアップでWebプロダクトの改善を担当。</p>
+          </div>
+          <div class="timeline-item">
+            <span>2023</span>
+            <p>フリーランスとしてブランドサイトの制作を開始。</p>
+          </div>
+          <div class="timeline-item">
+            <span>2024</span>
+            <p>デザインと開発を統合したワークフローを構築。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">お問い合わせ</h2>
+        <div class="contact-grid">
+          <div class="card">
+            <h3>相談内容をお知らせください</h3>
+            <p>
+              企画段階の相談や、現状サイトの改善までお気軽にご連絡ください。
+            </p>
+            <p>
+              Email: hello@1konix.studio<br />
+              Location: 東京
+            </p>
+          </div>
+          <form class="card">
+            <label>
+              お名前
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              メールアドレス
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              ご相談内容
+              <textarea name="message" required></textarea>
+            </label>
+            <button class="btn primary" type="submit">送信する</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="container">
+      <span>1konix Portfolio</span>
+      <span>© 2024 1konix</span>
+    </footer>
   </body>
 </html>
